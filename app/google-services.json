@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "785603745166",
+    "project_id": "santarcisio2025",
+    "storage_bucket": "santarcisio2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785603745166:android:499a88d1390ac8458c80df",
+        "android_client_info": {
+          "package_name": "com.agua.sanpedro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAUSfwKBfGDxOcI_vBgTX9dD7IOUB4cF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785603745166:android:fa43024478fdb8538c80df",
+        "android_client_info": {
+          "package_name": "com.parroquia.sanpedro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAUSfwKBfGDxOcI_vBgTX9dD7IOUB4cF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785603745166:android:60056667ea94e9b48c80df",
+        "android_client_info": {
+          "package_name": "com.parroquia.santarcisio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAUSfwKBfGDxOcI_vBgTX9dD7IOUB4cF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

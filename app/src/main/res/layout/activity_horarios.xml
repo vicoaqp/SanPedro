@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D2549"
+    android:orientation="vertical"
+    tools:context=".activity_horarios">
+
+    <!-- BARRA SUPERIOR -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp">
+
+        <ImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Volver"
+            android:padding="11dp"
+            android:src="@android:drawable/ic_media_previous"
+            app:tint="#FFFFFF" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Horarios y misas"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Selecciona una fecha"
+                android:textColor="#9FB1CB"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="Calendario"
+            android:src="@android:drawable/ic_menu_my_calendar"
+            app:tint="#FFB36B" />
+
+    </LinearLayout>
+
+    <!-- CONTENIDO -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="35dp">
+
+            <!-- INFORMACIÓN -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:text="Consulta las misas programadas y selecciona un día disponible para realizar tu solicitud."
+                android:textColor="#C5D1E3"
+                android:textSize="13sp" />
+
+            <!-- TARJETA DEL CALENDARIO -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                app:cardBackgroundColor="#14345F"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#294D7D"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="18dp">
+
+                    <!-- SELECTOR DE MES -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/btnMesAnterior"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Mes anterior"
+                            android:padding="12dp"
+                            android:src="@android:drawable/ic_media_previous"
+                            app:tint="#FFB36B" />
+
+                        <TextView
+                            android:id="@+id/tvMesActual"
+                            android:layout_width="0dp"
+                            android:layout_height="52dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Agosto 2026"
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <ImageButton
+                            android:id="@+id/btnMesSiguiente"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Mes siguiente"
+                            android:padding="12dp"
+                            android:rotation="180"
+                            android:src="@android:drawable/ic_media_previous"
+                            app:tint="#FFB36B" />
+
+                    </LinearLayout>
+
+                    <!-- CABECERA DE DÍAS -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="L"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="M"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="X"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="J"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="V"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="S"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="D"
+                            android:textColor="#FFB36B"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 1 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioMisa"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioMisa"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="2" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 2 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="3" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="4" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="5" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="6" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="7" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="8" />
+
+                        <TextView
+                            android:id="@+id/tvDiaSeleccionado"
+                            style="@style/DiaCalendarioSeleccionado"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="9" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 3 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="10" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="11" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="12" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="13" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="14" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="15" />
+
+                        <TextView
+                            style="@style/DiaCalendarioMisa"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="16" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 4 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="17" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="18" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="19" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="20" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="21" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="22" />
+
+                        <TextView
+                            style="@style/DiaCalendarioMisa"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="23" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 5 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="24" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="25" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="26" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="27" />
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="28" />
+
+                        <TextView
+                            style="@style/DiaCalendarioDisponible"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="29" />
+
+                        <TextView
+                            style="@style/DiaCalendarioMisa"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="30" />
+
+                    </LinearLayout>
+
+                    <!-- FILA 6 -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/DiaCalendarioNormal"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1"
+                            android:text="31" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            style="@style/DiaCalendarioVacio"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- TÍTULO DE MISAS -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Misas programadas"
+                        android:textColor="#FFFFFF"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFechaSeleccionada"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Domingo 9 de agosto"
+                        android:textColor="#FFB36B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCantidadMisas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_horario_cantidad"
+                    android:paddingStart="11dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="11dp"
+                    android:paddingBottom="6dp"
+                    android:text="3 misas"
+                    android:textColor="#DCE6F4"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- MISA 1 -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMisaManana"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#14345F"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#294D7D"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="70dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_horario_hora"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="7:00"
+                            android:textColor="#102A52"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="a. m."
+                            android:textColor="#102A52"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Misa comunitaria"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Templo Parroquial San Pedro"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_horario_disponible"
+                            android:paddingStart="9dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="9dp"
+                            android:paddingBottom="4dp"
+                            android:text="Disponible"
+                            android:textColor="#8CE0AD"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#FFB36B"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MISA 2 -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMisaPrincipal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#14345F"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#FFB36B"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="70dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_horario_hora"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="9:00"
+                            android:textColor="#102A52"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="a. m."
+                            android:textColor="#102A52"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Misa dominical"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Celebración principal"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_horario_limitado"
+                            android:paddingStart="9dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="9dp"
+                            android:paddingBottom="4dp"
+                            android:text="2 espacios disponibles"
+                            android:textColor="#FFC58F"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#FFB36B"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MISA 3 -->
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMisaTarde"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#14345F"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#294D7D"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="70dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_horario_hora"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="6:00"
+                            android:textColor="#102A52"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="p. m."
+                            android:textColor="#102A52"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Misa vespertina"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Templo Parroquial San Pedro"
+                            android:textColor="#9FB1CB"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_horario_disponible"
+                            android:paddingStart="9dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="9dp"
+                            android:paddingBottom="4dp"
+                            android:text="Disponible"
+                            android:textColor="#8CE0AD"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#FFB36B"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- BOTÓN -->
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSepararMisa"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_button_login"
+                android:backgroundTint="@null"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="SEPARAR UNA MISA"
+                android:textAllCaps="false"
+                android:textColor="#102A52"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="La solicitud quedará pendiente de confirmación por la parroquia."
+                android:textColor="#8197B8"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

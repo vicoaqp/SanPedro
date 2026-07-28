@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_dark">#0E2347</color>
+    <color name="primary_dark_2">#132B57</color>
+    <color name="card_dark">#1B376B</color>
+
+    <color name="accent_peach">#F2B279</color>
+    <color name="accent_peach_dark">#E39A5E</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="text_secondary">#C9D3E6</color>
+    <color name="hint_color">#9FB0D1</color>
+    <color name="stroke_color">#315189</color>
+</resources>
